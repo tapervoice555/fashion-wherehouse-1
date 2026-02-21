@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fashion Wherehouse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Fashion Wherehouse</h1>
+  <div id="products"></div>
+
+  <script>
+    const products = JSON.parse(localStorage.getItem("products")) || [];
+    const container = document.getElementById("products");
+
+    products.forEach(p => {
+      container.innerHTML += `
+        <div class="product">
+          <h3>${p.name}</h3>
+          <p>$${p.price}</p>
+        </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>

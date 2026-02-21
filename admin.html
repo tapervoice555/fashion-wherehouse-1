@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin - Fashion Wherehouse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>Admin Panel</h2>
+
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+
+  <div id="adminArea" style="display:none;">
+    <h3>Add Product</h3>
+    <input id="name" placeholder="Product Name">
+    <input id="price" placeholder="Price">
+    <button onclick="addProduct()">Add</button>
+  </div>
+
+  <script>
+    function login() {
+      const pass = document.getElementById("password").value;
+      if (pass === "yourpassword123") {
+        document.getElementById("adminArea").style.display = "block";
+      } else {
+        alert("Wrong password");
+      }
+    }
+
+    function addProduct() {
+      const name = document.getElementById("name").value;
+      const price = document.getElementById("price").value;
+
+      let products = JSON.parse(localStorage.getItem("products")) || [];
+      products.push({ name, price });
+      localStorage.setItem("products", JSON.stringify(products));
+
+      alert("Product Added!");
+    }
+  </script>
+
+</body>
+</html>
